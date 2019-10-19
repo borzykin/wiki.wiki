@@ -1,4 +1,4 @@
-Что бы создать базовый тест на Appium нужно опеределить переменную драйвера и `DesiredCapabilities`
+Что бы создать базовый тест на Appium нужно опеределить переменную драйвера и задать `DesiredCapabilities`
 ```Java
     private AndroidDriver driver;
 
