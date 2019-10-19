@@ -53,7 +53,7 @@ public class WelcomePage extends BasePage {
         openURL(url);
     }
 
-    public ABTestPage clickFormAuthenticationLink() {
+    public ABTestPage clickABTestLink() {
         clickElement(abTestingLink);
         return new ABTestPage(driver);
     }
@@ -80,7 +80,7 @@ public class ABTestPage extends BasePage {
     public void simpleTest() {
         WelcomePage welcomePage = new WelcomePage(driver);
         welcomePage.openPage();
-        ABTestPage abTestPage = welcomePage.clickFormAuthenticationLink();
+        ABTestPage abTestPage = welcomePage.clickABTestLink();
         abTestPage.verifyPageNameText();
     }
 ```
