@@ -10,7 +10,6 @@
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>7.0.0</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 ```
@@ -32,6 +31,7 @@ public class BasicTest {
     }
 }
 ```
+
 Добавляем метод простого теста нашего сайта и убеждаемся в работоспособности
 ```Java
     @Test
