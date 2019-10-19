@@ -1,0 +1,39 @@
+Импортируем нужные либы и создаем BeforeClass метод
+```Java
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
+import org.testng.annotations.BeforeClass;
+
+import static io.restassured.RestAssured.given;
+
+@BeforeClass
+public class BaseTest {
+    protected String baseURI = "url";
+    protected static RequestSpecification reqSpec;
+
+  reqSpec = new RequestSpecBuilder().
+                setBaseUri(baseURI).
+                setBasePath("basePath").
+                addHeader("Content-Type", "application/json").
+                addHeader("Accept", "application/json"). 
+                build();
+}
+```
+Теперь в самом классе с тестом (который наследует класс с кодом выше) пишем сам тест
+```Java
+@Test
+public void basicLogin() {
+        given().spec(reqSpec).body(reqParamsAuth(Account.EMAIL_VALID, Account.PASS_VALID)).
+                when().post(Endpoint.LOGIN).
+                then().statusCode(200).
+                body("message", Matchers.equalTo("Identified user"));
+    }
+}
+
+private String reqParamsAuth(String email, String pass) {
+    JSONObject reqParams = new JSONObject();
+    reqParams.put("email", email);
+    reqParams.put("password", pass);
+    return reqParams.toString();
+}
+```
