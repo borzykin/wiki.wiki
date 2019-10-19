@@ -43,3 +43,15 @@ public class DriverFactory {
         driver.manage().window().maximize();
     }
 ```
+В scr/test/resources создаем базовый testng.xml в котором прописываем наш тест, запускаем, проверяем что ничего не сломано
+```xml
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="Default Test Suite" verbose="1" parallel="tests" thread-count="1">
+    <test name="Basic Test">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="BasicTest"/>
+        </classes>
+    </test>
+</suite>
+```
