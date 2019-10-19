@@ -46,3 +46,4 @@ public class BasicTest {
         Assert.assertFalse(pageHeader.isEmpty());
     }
 ```
+**Далее тут: [BaseTest and DriverFactory](https://github.com/borzykin/wiki/wiki/BaseTest-and-DriverFactory)**
