@@ -14,22 +14,32 @@
         </dependency>
     </dependencies>
 ```
-Далее создаем новый class для первого теста. В этом классе описываем методы setUp(), tearDown() и simpleTest(), а так же переменную driver
+Далее создаем новый class для первого теста. В этом классе описываем методы setUp() и tearDown(), а так же переменную driver. В методе setUp() прописываем путь к файлу `geckodriver` и инициализируем драйвер. В методе tearDown() закрываем драйвер
 ```Java
 public class BasicTest {
     private WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
+        System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
+        driver = new FirefoxDriver();
+        driver.manage().window().maximize();
     }
 
     @AfterMethod
     public void tearDown() {
-    }
-
-    @Test
-    public void simpleTest() {
+        driver.quit();
     }
 }
 ```
-В метод 
+Добавляем метод простого теста нашего сайта и убеждаемся в работоспособности
+```Java
+    @Test
+    public void simpleTest() {
+        driver.get("https://the-internet.herokuapp.com/");
+        WebElement link = driver.findElement(By.linkText("A/B Testing"));
+        wait.until(ExpectedConditions.elementToBeClickable(link)).click();
+        String pageHeader = driver.findElement(By.xpath("//div[@class='example']/h3")).getText();
+        Assert.assertFalse(pageHeader.isEmpty());
+    }
+```
