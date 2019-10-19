@@ -25,7 +25,6 @@
 ```Java
     @Test
     public void doSomethingTest() {
-        // open navigation menu and scroll to desired screen
         driver.findElementByXPath("//android.widget.ImageButton[@content-desc=\"Open navigation drawer\"]").click();
         scrollAndClick("sometext");
     }
