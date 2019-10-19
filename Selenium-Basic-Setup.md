@@ -39,7 +39,8 @@ public class BasicTest {
         driver.get("https://the-internet.herokuapp.com/");
         WebElement link = driver.findElement(By.linkText("A/B Testing"));
         wait.until(ExpectedConditions.elementToBeClickable(link)).click();
-        String pageHeader = driver.findElement(By.xpath("//div[@class='example']/h3")).getText();
+        String pageHeader = 
+            driver.findElement(By.xpath("//div[@class='example']/h3")).getText();
         Assert.assertFalse(pageHeader.isEmpty());
     }
 ```
