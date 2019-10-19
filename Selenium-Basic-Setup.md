@@ -13,15 +13,17 @@
         </dependency>
     </dependencies>
 ```
-Далее создаем новый class для первого теста. В этом классе описываем методы setUp() и tearDown(), а так же переменную driver. В методе setUp() прописываем путь к файлу `geckodriver` и инициализируем драйвер. В методе tearDown() закрываем драйвер
+Далее создаем новый class для первого теста. В этом классе описываем методы setUp() и tearDown(), а так же переменные driver и wait. В методе setUp() прописываем путь к файлу `geckodriver` и инициализируем драйвер. В методе tearDown() закрываем драйвер
 ```Java
 public class BasicTest {
     private WebDriver driver;
+    private WebDriverWait wait;
 
     @BeforeMethod
     public void setUp() {
        System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
        driver = new FirefoxDriver();
+       wait = new WebDriverWait(driver, 10);
        driver.manage().window().maximize();
     }
 
