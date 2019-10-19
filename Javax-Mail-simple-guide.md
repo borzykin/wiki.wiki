@@ -27,12 +27,11 @@
         emailFolder.open(Folder.READ_WRITE);
         Message[] messages = emailFolder.getMessages();
 
-        // конкретно в этом месте пишем код для работы с письмам, например достать текст письма с нужной темой:
+        // конкретно в этом месте пишем код для работы с письмами 
+        // например достатем текст письма с нужной темой:
         for (Message message : messages) {
             if (message.getSubject().contains("Verify Email Address")) {
                 String email = getTextFromMessage(message);
-                confirmationURL = cropURLFromEmail(email);
-                message.setFlag(Flags.Flag.DELETED, true);
             }
         }
 
