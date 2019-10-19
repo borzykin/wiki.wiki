@@ -21,9 +21,9 @@ public class BasicTest {
 
     @BeforeMethod
     public void setUp() {
-        System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
-        driver = new FirefoxDriver();
-        driver.manage().window().maximize();
+       System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
+       driver = new FirefoxDriver();
+       driver.manage().window().maximize();
     }
 
     @AfterMethod
