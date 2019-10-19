@@ -71,7 +71,7 @@
         return result.toString();
     }
 ```
-Достав нужное письмо и сохранив его в String можно, к примере, вырезать URL подтверждения регистрации
+Достав нужное письмо и сохранив его в String можно, например, вырезать URL подтверждения регистрации
 ```Java
     private String cropURLFromEmail(String input) {
         input = input.substring(input.lastIndexOf("https://"));
