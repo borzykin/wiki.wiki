@@ -1,3 +1,4 @@
+**Это продолжение [BaseTest and DriverFactory](https://github.com/borzykin/wiki/wiki/BaseTest-and-DriverFactory)**  
 Создаем клас BasePage который будут наследовать все наши страницы. В src/main/java создаем пакет pages, а в нем класс BasePage. В первую очередь клас должен иметь драйвер, который он получит при создании объекта.
 ```Java
 public abstract class BasePage {
