@@ -57,3 +57,4 @@ public class DriverFactory {
     </test>
 </suite>
 ```
+**Далее: [Page Object](https://github.com/borzykin/wiki/wiki/PageObjects)**
