@@ -9,4 +9,4 @@
 * [Rest Assured](https://github.com/borzykin/wiki/wiki/Rest-Assured-(Draft))
 
 **WebDriver**  
-[Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)
+* [Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)
