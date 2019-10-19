@@ -1,4 +1,5 @@
-Логичное продолжение [Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)
+**это продолжение [Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)**  
+  
 Далее средствами рефакторинга IDEA выносим методы setUp() и tearDown() в родительский клас - BaseTest. Переносим BaseTest в scr/main/java и делаем его абстрактным. Клас с simpleTest() теперь наследует BaseTest
 ```Java
 public class BasicTest extends BaseTest {
