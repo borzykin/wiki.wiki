@@ -7,3 +7,6 @@
 **Automation**  
 * [Appium Hello world](https://github.com/borzykin/wiki/wiki/Appium-%22Hello-world%22)
 * [Rest Assured](https://github.com/borzykin/wiki/wiki/Rest-Assured-(Draft))
+
+**WebDriver**  
+[Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)
