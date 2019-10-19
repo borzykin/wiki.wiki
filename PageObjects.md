@@ -31,8 +31,7 @@ public abstract class BasePage {
 
     protected void typeTextToField(By locator, String text) {
         waitForVisibilityOfElement(locator);
-        WebElement element = getWebElement(locator);
-        element.sendKeys(text);
+        getWebElement(locator).sendKeys(text);
     }
 
     protected void waitForVisibilityOfElement(By locator) {
