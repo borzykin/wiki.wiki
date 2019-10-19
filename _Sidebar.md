@@ -5,5 +5,5 @@
 * [Console UI (Switch)](https://github.com/borzykin/wiki/wiki/Console-UI-(Switch))
 
 **Automation**  
-* [Appium setup](https://github.com/borzykin/moocfi/wiki/Appium-setup)
+* [Appium 'Hello world'](https://github.com/borzykin/wiki/wiki/Appium-%22Hello-world%22)
 * [Rest Assured](https://github.com/borzykin/moocfi/wiki/Rest-Assured)
