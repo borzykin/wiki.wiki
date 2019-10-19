@@ -23,10 +23,10 @@ public class BaseTest {
 ```Java
 @Test
 public void basicLogin() {
-        given().spec(reqSpec).body(reqParamsAuth(Account.EMAIL_VALID, Account.PASS_VALID)).
-                when().post(Endpoint.LOGIN).
-                then().statusCode(200).
-                body("message", Matchers.equalTo("Identified user"));
+    given().spec(reqSpec).body(reqParamsAuth(Account.EMAIL_VALID, Account.PASS_VALID)).
+            when().post(Endpoint.LOGIN).
+            then().statusCode(200).
+            body("message", Matchers.equalTo("Identified user"));
     }
 }
 
