@@ -67,9 +67,8 @@ public class ABTestPage extends BasePage {
 
     private By pageNameText = By.xpath("//div[@class='example']/h3");
 
-    public void verifyPageNameText() {
-        String actual = getWebElement(pageNameText).getText();
-        Assert.assertTrue(actual.matches("(No A/B Test)|(A/B Test Control)"));
+    public String getPageNameText() {
+        return getWebElement(pageNameText).getText();
     }
 }
 ```
@@ -80,6 +79,7 @@ public class ABTestPage extends BasePage {
         WelcomePage welcomePage = new WelcomePage(driver);
         welcomePage.openPage();
         ABTestPage abTestPage = welcomePage.clickABTestLink();
-        abTestPage.verifyPageNameText();
+        String page = abTestPage.getPageNameText();
+        Assert.assertTrue(page.matches("(No A/B Test)|(A/B Test Control)"));
     }
 ```
