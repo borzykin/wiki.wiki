@@ -4,7 +4,7 @@
 ```Java
 public class BasicTest extends BaseTest {
 ```
-Создаем клас DriverFactory, который будет возвращать нам драйвер того браузера, который он получил в качестве аргумента
+Создаем клас DriverFactory, который будет возвращать нам драйвер того браузера, который он получил в качестве аргумента конструктора 
 ```Java
 public class DriverFactory {
     private String browser;
