@@ -72,7 +72,7 @@ public class ABTestPage extends BasePage {
     }
 }
 ```
-Переделываем наш базовый тест с использованием page objects
+Переделываем наш базовый тест с использованием page objects. Важно заметить, что все ассерты делаются в тестах, а не в объектах страниц
 ```Java
     @Test
     public void simpleTest() {
