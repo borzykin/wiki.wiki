@@ -11,7 +11,7 @@ public class DriverFactory {
     private ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     public DriverFactory(String browser) {
-        this.browser = browser.toLowerCase();
+        this.browser = browser.toLowerCase().trim();
     }
 
     public WebDriver createDriver() {
