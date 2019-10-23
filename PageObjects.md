@@ -15,17 +15,18 @@ public abstract class BasePage {
 Т.к WebDriverWait мы присваиваем так же в этом классе, такой же код в BaseTest нам больше не нужен  
 Далее добавляем методы, для работы с элементами страницы, самые базовые:
 ```Java
-    protected void openURL(String url) {
-        System.out.println("Opening page " + url);
-        driver.get(url);
-    }
-
     protected WebElement getWebElement(By locator) {
+        waitForVisibilityOfElement(locator);
         return driver.findElement(locator);
     }
 
-    protected void clickElement(By locator) {
+    protected List<WebElement> getWebElements(By locator) {
         waitForVisibilityOfElement(locator);
+        return driver.findElements(locator);
+    }
+
+    protected void clickElement(By locator) {
+        waitForElementToBeClickable(locator);
         getWebElement(locator).click();
     }
 
@@ -36,6 +37,10 @@ public abstract class BasePage {
 
     protected void waitForVisibilityOfElement(By locator) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected void waitForElementToBeClickable(By locator) {
+        wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 ```
 После этого можно приступать к описанию страниц сайта, для нашего базового теста их две. Для каждой страницы нужно создать конструктор который совпадает с родителем, элементы страницы и методы для взаимодействия с ними:
