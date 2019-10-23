@@ -1,6 +1,4 @@
-
-
-`
+Для елементов дроп-дауна, который не работает с классом Select, можно расписать локаторы в виде перечисления
 ```Java
 public enum Currency {
     USD(By.xpath("//a[@class='dropdown-item' and contains(text(),'USD')]")),
