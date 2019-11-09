@@ -5,9 +5,9 @@
 3) Скачать и установить Appium
 4) Скачать Android SDK Tools (Command line tools only)
 
-Затем нужно в system variables добавить:
-`JAVA_HOME - C:\Java\jdk-11.0.2`
-а в переменную path добавить:
-`%JAVA_HOME%\bin`
+Затем нужно в system variables добавить:  
+`JAVA_HOME - C:\Java\jdk-11.0.2`  
+а в переменную path добавить:  
+`%JAVA_HOME%\bin`  
 
 todo
