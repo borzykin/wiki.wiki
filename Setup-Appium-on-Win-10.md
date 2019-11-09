@@ -19,8 +19,3 @@
 `%ANDROID_HOME%\build-tools`  
 `%APPIUM%`
 
-
-
-ANDROID_HOME - C:\Users\User\AppData\Local\Android\Sdk
-
-todo
