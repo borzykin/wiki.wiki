@@ -3,7 +3,7 @@
 * Скачать и установить JDK
 * Скачать и установить nodejs
 * Скачать и установить Appium
-* Скачать Android SDK Tools (Command line tools only)
+* Скачать Android SDK Tools 
 
 Затем нужно в system variables добавить:  
 `JAVA_HOME - C:\Java\jdk-11.0.2`  
