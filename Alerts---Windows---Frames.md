@@ -13,6 +13,12 @@ Set<String> oldWindows = driver.getWindowHandles();
 String newWindow = wait.until(thereIsWindowOtherThan(oldWindows));
 driver.switchTo().window(newWindow);
 ```
+Положение окна, размер  
+```Java
+WebDriver.Window window = driver.manage().window();
+window.maximize();
+window.setSize(new Dimension(800, 600));
+```
   
 Фреймы  
 ```Java
