@@ -42,6 +42,10 @@ public abstract class BasePage {
     protected void waitForElementToBeClickable(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
+
+    protected void scrollIntoView(By locator) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", driver.findElement(locator));
+    }
 ```
 После этого можно приступать к описанию страниц сайта, для нашего базового теста их две. Для каждой страницы нужно создать конструктор который совпадает с родителем, элементы страницы и методы для взаимодействия с ними:
 ```Java
