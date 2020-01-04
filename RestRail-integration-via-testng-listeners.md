@@ -76,6 +76,6 @@ public class ListenerTest implements ITestListener {
 }
 ```
 В итоге перед каждым прогоном тестов, в консоль будет выводится информация о его названии и дате. Важно не забыть в класс с тестами добавить слушатель:
-```
+```Java
 @Listeners(TestListener.class)
 ```
