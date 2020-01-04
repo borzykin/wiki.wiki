@@ -37,3 +37,20 @@ if (testMethod.isAnnotationPresent(TestParameters.class)) {
     // Do something with the testID
 }
 ```
+Another way to pass ID is via ITestContext parameter at the test method, and set a value at the context
+```Java
+@Test()
+public void sample(ITestContext context){
+context.setAttribute("testId", 11111);
+//Your test
+assertEquals(true, true);
+}
+```
+At the on success or fail method, get context from result
+```Java
+@Override
+public void onTestSuccess(ITestResult result){
+ITestContext context = result.getTestContext();
+System.out.prinln(context.getAttribute("testId")); // you can get the attribute!
+}
+```
