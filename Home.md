@@ -11,9 +11,11 @@
 * [Rest Assured](https://github.com/borzykin/wiki/wiki/Rest-Assured-(Draft))
 * [Enum for locators](https://github.com/borzykin/wiki/wiki/Enum-for-locators)
 * [Stream filtering](https://github.com/borzykin/wiki/wiki/Filter-WebElemets-with-stream)
+* [RestRail integration via testng listeners](https://github.com/borzykin/wiki/wiki/RestRail-integration-via-testng-listeners)
 
 **WebDriver**  
 * [Basic setup](https://github.com/borzykin/wiki/wiki/Selenium-Basic-Setup)
 * [BaseTest and DriverFactory](https://github.com/borzykin/wiki/wiki/BaseTest-and-DriverFactory)
 * [PageObjects](https://github.com/borzykin/wiki/wiki/PageObjects)
 * [Log4J](https://github.com/borzykin/wiki/wiki/Log4j)
+* [Alerts Windows Frames](https://github.com/borzykin/wiki/wiki/Alerts---Windows---Frames)
