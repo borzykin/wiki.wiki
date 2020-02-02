@@ -24,8 +24,8 @@ example for ? mark
 If we don't use anchors - `^ and $` cucumber will match any step that contains that text:  
 `@Given("Cathy is 100 meters from the")  `  
 Will match both:  
-> Given Cathy is 100 meters from the coffee shop  
-> Given Cathy is 100 meters from the mall
+> Cathy is 100 meters from the coffee shop  
+> Cathy is 100 meters from the mall
 
 
 
