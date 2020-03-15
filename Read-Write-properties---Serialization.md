@@ -29,3 +29,13 @@
         }
     }
 ```
+Сериализация объекта в файл и обратно
+```Java
+        ObjectOutputStream oss = new ObjectOutputStream(new FileOutputStream("user.out"));
+        oss.writeObject(user1);
+        oss.close();
+
+        ObjectInputStream ois = new ObjectInputStream(new FileInputStream("user.out"));
+        User user2 = (User) ois.readObject();
+        ois.close();
+```
