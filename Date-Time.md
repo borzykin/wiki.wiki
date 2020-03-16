@@ -5,7 +5,13 @@ Simple timestamp code:
                 .format(DateTimeFormatter.ofPattern("uuuuMMddHHmmss"));
     }
 ```
-Libraries to look at:
-import java.time.ZoneId;  
-import java.time.ZonedDateTime;  
-import java.time.format.DateTimeFormatter;  
+To format date/year (for example card expiry date)  
+Given method receives expiryDate as `03/30`  
+```java
+        final DateTimeFormatter inputFormat = DateTimeFormatter.ofPattern("MM/yy");
+        final YearMonth yearMonth = YearMonth.parse(expiryDate, inputFormat);
+```  
+To format single digit month to 2 digits (to send as input for PickerWheel on iOS)  
+```java
+sendKeys(cardExpiryMonthPicker, new DecimalFormat("00").format(yearMonth.getMonthValue()));
+``` 
