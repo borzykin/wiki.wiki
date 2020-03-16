@@ -1,4 +1,4 @@
-`([^"]*)` - will match anything incl multi-line string
+`([^"]*)` - will match anything incl multi-line string  
 `(.*)` - will match **any string** | . - any char and * - repetition (any incl 0)   
 `(.+)` - will match any non-empty string | . - any char and + - repetition (1+)   
 `(\\d*)`  - will match zero or more digits | `\\d` - will match 1 digit and * sign means repetition (any incl 0)    
