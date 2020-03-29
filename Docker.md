@@ -1,3 +1,4 @@
+```yml
 # Use root/example as user/password credentials
 version: '3.1'
 
@@ -24,3 +25,4 @@ services:
       - "./espocrm-data:/var/www/data"
     ports:
       - 8888:80
+```
