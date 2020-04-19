@@ -23,7 +23,8 @@
                 System.out.println("Can't read file");
             }
         }
-        System.out.println(new Gson().toJson(texts).replace("\\u0027","'"));
+        System.out.println(new GsonBuilder().setPrettyPrinting().create().toJson(texts).replace("\\u0027","'"));
+    }
     }
 ```
 
@@ -60,5 +61,26 @@ Look at Aunt Monica's Little boy.
 00:00:07,948 --> 00:00:11,099
 -Look, he's got Ross' hair cut.
 -Let me see.
+
+```
+Parse results:
+```json
+[
+   {
+      "index":1,
+      "timeFrame":"00:00:02,468 - 00:00:04,743",
+      "text":"Here's little Ben nodding off."
+   },
+   {
+      "index":2,
+      "timeFrame":"00:00:05,389 - 00:00:07,698",
+      "text":"Look at Aunt Monica's Little boy."
+   },
+   {
+      "index":3,
+      "timeFrame":"00:00:07,948 - 00:00:11,099",
+      "text":"-Look, he's got Ross' hair cut. \n -Let me see."
+   }
+]
 
 ```
