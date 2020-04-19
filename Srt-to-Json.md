@@ -26,3 +26,39 @@
         System.out.println(new Gson().toJson(texts).replace("\\u0027","'"));
     }
 ```
+
+Model:  
+
+```Java
+@Data
+@AllArgsConstructor
+public class TextBlock {
+    @SerializedName("index")
+    int index;
+    @SerializedName("timeFrame")
+    String timeFrame;
+    @SerializedName("text")
+    String text;
+
+    public TextBlock(final Consumer<TextBlock> builder) {
+        requireNonNull(builder).accept(this);
+    }
+}
+```
+
+Srt example:  
+```Java
+1
+00:00:02,468 --> 00:00:04,743
+Here's little Ben nodding off.
+
+2
+00:00:05,389 --> 00:00:07,698
+Look at Aunt Monica's Little boy.
+
+3
+00:00:07,948 --> 00:00:11,099
+-Look, he's got Ross' hair cut.
+-Let me see.
+
+```
