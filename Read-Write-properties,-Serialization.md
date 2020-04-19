@@ -39,3 +39,5 @@
         User user2 = (User) ois.readObject();
         ois.close();
 ```
+
+final InputStream fileInput = Files.newInputStream(Paths.get("src/application.properties"));
