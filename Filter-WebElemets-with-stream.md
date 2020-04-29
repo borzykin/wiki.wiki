@@ -1,5 +1,14 @@
-To find first element by predicate
+To find the first element by a predicate
 ```Java
-        List<WebElement> rows = driver.findElements(row);
-        WebElement targetRow = rows.stream().filter(x -> x.getText().contains(time)).findFirst().orElse(null);
+    @Test
+    @DisplayName("Streams for WebElements test")
+    public void simpleCollectionTest() {
+        homePage.navigate();
+        List<String> filteredLinks = homePage.getAvailableLinks()
+                .stream()
+                .filter(x -> x.getText().contains("Dynamic"))
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+        log.info(filteredLinks.toString());
+    }
 ```
