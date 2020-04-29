@@ -7,30 +7,46 @@ public class BasicTest extends BaseTest {
 Создаем клас DriverFactory, который будет возвращать нам драйвер того браузера, который он получил в качестве аргумента конструктора 
 ```Java
 public class DriverFactory {
-    private String browser;
-    private ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+    private final String browser;
+    private WebDriver driver;
 
-    public DriverFactory(String browser) {
-        this.browser = browser.toLowerCase().trim();
+    public DriverFactory() {
+        this.browser = System.getProperty("selenium.browser");
     }
 
-    public WebDriver createDriver() {
-        switch (browser) {
+    public WebDriver getDriver() {
+        if (driver == null) {
+            createDriver();
+        }
+        return driver;
+    }
+
+    private void createDriver() {
+        switch (browser.toLowerCase()) {
             case "chrome":
-                System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
-                driver.set(new ChromeDriver());
+                WebDriverManager.chromedriver().setup();
+                driver = new ChromeDriver();
+                break;
+            case "headless-chrome":
+                WebDriverManager.chromedriver().setup();
+                final ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--headless");
+                chromeOptions.addArguments("--window-size=1920,1080");
+                chromeOptions.addArguments("--disable-dev-shm-usage");
+                chromeOptions.addArguments("--disable-gpu");
+                chromeOptions.addArguments("--no-sandbox");
+                driver = new ChromeDriver(chromeOptions);
                 break;
             case "firefox":
-                System.setProperty("webdriver.gecko.driver", "src/main/resources/geckodriver.exe");
-                driver.set(new FirefoxDriver());
+                WebDriverManager.firefoxdriver().setup();
+                driver = new FirefoxDriver();
                 break;
             default:
-                System.out.println("Do not know how to start: " + browser + ", starting chrome.");
-                System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
-                driver.set(new ChromeDriver());
+                log.info(String.format("Do not know how to start: '%s', starting chrome.", browser));
+                WebDriverManager.chromedriver().setup();
+                driver = new ChromeDriver();
                 break;
         }
-        return driver.get();
     }
 }
 ```
