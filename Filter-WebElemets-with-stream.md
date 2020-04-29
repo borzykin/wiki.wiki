@@ -1,4 +1,4 @@
-To find the first element by a predicate
+
 ```Java
     @Test
     @DisplayName("Streams for WebElements test")
