@@ -72,3 +72,50 @@ public class CoreModule extends AbstractModule {
     protected void configure() {
         bind(Fairy.class).toInstance(Fairy.create());
 ```
+## Аннотации.  
+
+Создаем аннотацию с помощью которой будем выбирать что инжектить.  
+Допустим у нас есть RestService класс для работы апи, который при создании принимает в себя URL.  
+```java
+public class RestService {
+    private final RequestSpecification requestSpec;
+
+    public RestService(final String url) {
+        requestSpec = new RequestSpecBuilder()
+                .setBaseUri(url)
+                .setContentType(ContentType.JSON)
+                .build();
+    }
+}
+```
+
+Что бы подменять эту URL при внедрении зависимости - создадим аннотацию
+```java
+@Documented
+@Target({FIELD, PARAMETER, METHOD})
+@Retention(RUNTIME)
+@BindingAnnotation
+public @interface Stage {
+}
+```
+В классе модуля создадим метод, который будет возвращать нам нужный объект по примеру как для вебдрайвера
+```Java
+    private RestService restService(String environmentUrl) {
+        return new RestService(environmentUrl);
+    }
+```
+В это же классе добавим два binding'a - какой сервис возвращать в зависимости от аннотации
+```Java
+bind(RestService.class).annotatedWith(Stage.class).toInstance(restService(STAGE_URL));
+bind(RestService.class).toInstance(restService(DEV_URL));
+```
+Таким образом, что бы получить данные со Stage - мы инжектим сервис в класс тестами вот так:
+```java
+    @Inject @Stage
+    private RestService restService;
+```
+А если нам нужен дефолтный (DEV) сервис, то просто убираем @Stage
+```java
+    @Inject
+    private RestService restService;
+```
