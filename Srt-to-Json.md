@@ -1,3 +1,9 @@
+Regular expression to match each block:
+```
+(\d+)(\n)(\d+:\d+:\d+,\d+ --> \d+:\d+:\d+,\d+)(\n)(.*|.*\n.+)*
+```
+  
+
 ```Java
     public void readText() throws IOException {
         File file = new File("sample.srt");
