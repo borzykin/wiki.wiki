@@ -2,6 +2,21 @@ Regular expression to match each block:
 ```
 (\d+)(\n)(\d+:\d+:\d+,\d+ --> \d+:\d+:\d+,\d+)(\n)(.*|.*\n.+)*
 ```
+V2 parser:
+```java
+public class SrtParser {
+    public String readText(String input) {
+        Pattern pattern = Pattern.compile("\\d+\\n\\d+:\\d+:\\d+,\\d+ --> \\d+:\\d+:\\d+,\\d+\\n(.*|.*\\n.+)*");
+        Matcher matcher = pattern.matcher(input);
+        List<String> textBlocks = new ArrayList<>();
+
+        while (matcher.find()) {
+            textBlocks.add(matcher.group());
+        }
+        return textBlocks.toString();
+    }
+}
+```
   
 
 ```Java
