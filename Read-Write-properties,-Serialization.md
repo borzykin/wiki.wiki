@@ -41,3 +41,5 @@
 ```
 
 final InputStream fileInput = Files.newInputStream(Paths.get("src/application.properties"));
+
+https://howtodoinjava.com/gson/gson-parse-json-array/
