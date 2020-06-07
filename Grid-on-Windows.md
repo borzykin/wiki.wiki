@@ -13,9 +13,9 @@
   "hub": "http://localhost:4444"
 }
 ```
-4. Run server
+4. Run server  
 ```java -jar selenium-server-standalone-3.141.59.jar -role hub -port 4444 -timeout 1800 -browserTimeout 1800```
-5. Connect node 
+5. Connect node   
 ```java -jar -Dwebdriver.ie.driver=C:\\IEDriverServer.exe -jar selenium-server-standalone-3.141.59.jar -role node -hub http://localhost:4444/grid/register -port 5696 -nodeConfig nodeConfigIE.json```
 5. Create .bat file and add to autorun:
 ```
