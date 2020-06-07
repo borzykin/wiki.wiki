@@ -1,3 +1,7 @@
+0. Prepare windows EC2 machine:
+- install JRE
+- download browsers
+- open ports in firewall (and for the EC2)
 1. Download binaries e.g IEDriverServer/msedgedriver
 2. Download selenium-server-standalone-3.141.59
 3. Create nodeConfig.json
