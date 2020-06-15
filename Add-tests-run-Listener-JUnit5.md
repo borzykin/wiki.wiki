@@ -28,6 +28,10 @@ and specify your implementation in it
 ```java
 path.to.class.ResultAnalyzer
 ```
+or use
+```
+https://github.com/google/auto/tree/master/service
+```
 3. Enable auto-detection of extensions, set parameter
 ```java
 -Djunit.jupiter.extensions.autodetection.enabled=true
