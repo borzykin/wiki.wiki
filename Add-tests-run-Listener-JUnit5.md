@@ -1,0 +1,29 @@
+1. Create class that extends SummaryGeneratingListener
+```
+public class ResultAnalyzer extends SummaryGeneratingListener {
+    @Override
+    public void testPlanExecutionFinished(TestPlan testPlan) {
+        //This method is invoked after all tests in all containers is finished
+        super.testPlanExecutionFinished(testPlan);
+        analyzeResult();
+    }
+
+    private void analyzeResult() {
+        var summary = getSummary();
+        var failures = summary.getFailures();
+        //Do something
+    }
+}
+```
+2. Register listener by creating file
+```
+src\main\resources\META-INF\services\org.junit.platform.launcher.TestExecutionListener
+```
+and specify your implementation in it
+```
+path.to.class.ResultAnalyzer
+```
+3. Enable auto-detection of extensions, set parameter
+```
+-Djunit.jupiter.extensions.autodetection.enabled=true
+```
