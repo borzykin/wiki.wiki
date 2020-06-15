@@ -5,6 +5,10 @@ public class ResultAnalyzer extends SummaryGeneratingListener {
     public void testPlanExecutionFinished(TestPlan testPlan) {
         //This method is invoked after all tests in all containers is finished
         super.testPlanExecutionFinished(testPlan);
+
+        log.info(getSummary().getTestsSucceededCount());
+        log.info(getSummary().getFailures().size());
+
         analyzeResult();
     }
 
