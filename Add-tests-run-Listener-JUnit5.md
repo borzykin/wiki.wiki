@@ -1,5 +1,5 @@
 1. Create class that extends SummaryGeneratingListener
-```
+```java
 public class ResultAnalyzer extends SummaryGeneratingListener {
     @Override
     public void testPlanExecutionFinished(TestPlan testPlan) {
@@ -20,14 +20,14 @@ public class ResultAnalyzer extends SummaryGeneratingListener {
 }
 ```
 2. Register listener by creating file
-```
+```xml
 src\main\resources\META-INF\services\org.junit.platform.launcher.TestExecutionListener
 ```
 and specify your implementation in it
-```
+```java
 path.to.class.ResultAnalyzer
 ```
 3. Enable auto-detection of extensions, set parameter
-```
+```java
 -Djunit.jupiter.extensions.autodetection.enabled=true
 ```
