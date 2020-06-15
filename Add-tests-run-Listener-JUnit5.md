@@ -1,3 +1,4 @@
+> from  https://stackoverflow.com/questions/42721422/junit5-how-to-get-test-result-in-aftertestexecutioncallback/53204678#53204678
 1. Create class that extends SummaryGeneratingListener
 ```java
 public class ResultAnalyzer extends SummaryGeneratingListener {
