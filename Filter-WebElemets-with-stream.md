@@ -12,3 +12,9 @@
         log.info(filteredLinks.toString());
     }
 ```
+```Java
+    public boolean areLoginElementsDisplayed() {
+        return Stream.of(emailInput, passwordInput, loginButton, sighUpBtn, readOurPrivacyPolicyLink)
+                .allMatch(MobileElement::isDisplayed);
+    }
+```
