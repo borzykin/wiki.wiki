@@ -14,3 +14,13 @@ FilterResults.bat --output-file filteredout1.jtl --input-file runResults50.jtl -
 ```
 PluginsManagerCMD --tool Reporter --generate-csv merged.csv --input-jtl merge-results.properties --plugin-type MergeResults
 ```
+
+Reg ex extractor:
+```
+name: checkoutLink
+regex: Location: (.*)\/(.*)
+template: $2$
+Match #: 1
+```
+Variables:
+`${BASE_WAIT}`
