@@ -8,6 +8,8 @@
 `[^a-c]` - will match any letter except a-b-c (a-c range)  
 `^abc` - will match abc that in the start of the line   
 `efg$` - will match efg that in the end of the line  
+`\D` - will match any non-digit  
+`\W` - will match symbol that is not digit not char and not _  
   
 To match **decimal number** we can combine chars like:  
 `(\\d+\\.\\d+)` - will match 10.25 (`\\d+` any number `\\.` decimal point `\\d+` any number again)  
