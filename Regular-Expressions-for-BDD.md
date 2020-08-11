@@ -6,8 +6,8 @@
 `(\\w)` - will match **any word** (aplanumeric incl _)  
 `(\\s)` - will match any blank char  
 `[^a-c]` - will match any letter except a-b-c (a-c range)  
-`^abc` - will match abc that in the start of the line 
-`efg$` - will match efg that in the end of the line
+`^abc` - will match abc that in the start of the line   
+`efg$` - will match efg that in the end of the line  
   
 To match **decimal number** we can combine chars like:  
 `(\\d+\\.\\d+)` - will match 10.25 (`\\d+` any number `\\.` decimal point `\\d+` any number again)  
