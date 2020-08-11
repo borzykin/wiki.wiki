@@ -10,6 +10,7 @@
 `efg$` - will match efg that in the end of the line  
 `\D` - will match any non-digit  
 `\W` - will match symbol that is not digit not char and not _  
+`exp{n}` - number of repeat of expression exp  
   
 To match **decimal number** we can combine chars like:  
 `(\\d+\\.\\d+)` - will match 10.25 (`\\d+` any number `\\.` decimal point `\\d+` any number again)  
