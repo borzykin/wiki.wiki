@@ -5,6 +5,7 @@
 `(\\d+)`  - will match **one or more digits** | `\\d` - will match 1 digit and + sign means repetition (any but at least 1)   
 `(\\w)` - will match **any word** (aplanumeric incl _)  
 `(\\s)` - will match any blank char  
+`[^a-c]` - will match any letter except a-b-c (a-c range)  
 To match **decimal number** we can combine chars like:  
 `(\\d+\\.\\d+)` - will match 10.25 (`\\d+` any number `\\.` decimal point `\\d+` any number again)  
 `meters?` - question mark after char makes it **optional**. This mean we can use plural `10 meters` and well as `1 meter`  
