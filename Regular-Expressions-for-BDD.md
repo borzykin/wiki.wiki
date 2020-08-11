@@ -4,7 +4,7 @@
 `(\\d*)`  - will match zero or more digits | `\\d` - will match 1 digit and * sign means repetition (any incl 0)    
 `(\\d+)`  - will match **one or more digits** | `\\d` - will match 1 digit and + sign means repetition (any but at least 1)   
 `(\\w)` - will match **any symbol** (aplanumeric incl _)  
-`(\\s)` - will match any blank char  (space)
+`(\\s)` - will match any blank char (space)  
 `[^a-c]` - will match any letter except a-b-c (a-c range)  
 `^abc` - will match abc that in the start of the line   
 `efg$` - will match efg that in the end of the line  
