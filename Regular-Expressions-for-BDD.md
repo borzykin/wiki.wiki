@@ -11,6 +11,9 @@
 `\D` - will match any non-digit  
 `\W` - will match symbol that is not digit not char and not _  
 `exp{n}` - number of repeat of expression exp  
+`\A` - expression at the start of string   
+`\Z` - expression at the end of string
+`\b` - edge of word (or number)  
   
 To match **decimal number** we can combine chars like:  
 `(\\d+\\.\\d+)` - will match 10.25 (`\\d+` any number `\\.` decimal point `\\d+` any number again)  
