@@ -34,3 +34,35 @@ test {
     }
 }
 ```
+
+System properties:  
+Can be added to gradle.properties with systemProp prefix, e.g:  
+```
+systemProp.gradle.wrapperUser=myuser
+systemProp.gradle.wrapperPassword=mypassword
+```
+Or it can be added to task, like with hub:  
+```gradle
+test {
+    systemProperty 'hub', System.getProperty('hub')
+    useTestNG {
+        suites './src/test/resources/testng.xml'
+ }
+}
+```
+Tasks with variables:  
+```gradle
+tasks.withType(Test).all { testTask ->
+    testTask.useTestNG {
+        suites './src/test/resources/testng.xml'
+ }
+}
+
+task testsDefaultHub(type: Test) {
+    systemProperties['hub'] = "http://10.1.0.217:4444/wd/hub"
+}
+```
+In this case run command will be: `gradlew clean testsDefaultHub`  
+  
+  
+To add allure just add dependecy for test framework and it will generate report .json's  
