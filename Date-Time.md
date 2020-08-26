@@ -15,3 +15,11 @@ To format single digit month to 2 digits (to send as input for PickerWheel on iO
 ```java
 sendKeys(cardExpiryMonthPicker, new DecimalFormat("00").format(yearMonth.getMonthValue()));
 ``` 
+to format time hours from '09:30'("09" to "9")   
+```
+String.format("%01d", Integer.parseInt(hours));
+```
+Reverse "9" hours to "09"  
+```
+String.format("%02d", Integer.parseInt(minutes));
+```
