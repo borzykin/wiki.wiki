@@ -37,3 +37,17 @@ private String reqParamsAuth(String email, String pass) {
     return reqParams.toString();
 }
 ```
+Альтернативный способ передачи параметров в URL запроса (помеченных в духе /user/{id}/profile/{version}  
+
+```java
+        final Response response = given()
+            .header(new Header("Authorization", String.format("Bearer %s", accessToken.getAuthToken())))
+            .pathParam("id", userId)
+            .pathParam("version", version)
+            .when()
+            .put(Endpoints.USER)
+            .then()
+            .statusCode(200)
+            .extract()
+            .response();
+```
