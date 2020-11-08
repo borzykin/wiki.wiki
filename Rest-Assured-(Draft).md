@@ -51,3 +51,28 @@ private String reqParamsAuth(String email, String pass) {
             .extract()
             .response();
 ```
+Сериализовать ответ как объект:  
+```java
+        final Response response = given()
+                .spec(requestSpec)
+                .when()
+                .get(Endpoints.BOARDS, boardId)
+                .then()
+                .spec(responseSpec)
+                .extract().response();
+        return response.getBody().as(Board.class);
+```
+Сериализовать ответ как лист объектов:  
+```java
+        final Response response = given()
+                .spec(requestSpec)
+                .when()
+                .get(Endpoints.CARDS_ON_BOARD, boardId)
+                .then()
+                .spec(responseSpec)
+                .extract().response();
+
+        final Type userListType = new TypeToken<ArrayList<Card>>() {
+        }.getType();
+        return new GsonBuilder().create().fromJson(response.asString(), userListType);
+```
