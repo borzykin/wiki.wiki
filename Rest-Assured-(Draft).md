@@ -76,3 +76,11 @@ private String reqParamsAuth(String email, String pass) {
         }.getType();
         return new GsonBuilder().create().fromJson(response.asString(), userListType);
 ```
+Сделать GSON дефолтным маппером:
+```java
+    private static RequestSpecification given() {
+        return RestAssured.given()
+                .config(RestAssured.config()
+                        .objectMapperConfig(new ObjectMapperConfig(ObjectMapperType.GSON)));
+    }
+```
