@@ -96,8 +96,6 @@ Base Page Methods:
         });
     }
 
-
-
     public boolean waitForUrlContain(String pathOfURL) {
         try {
             webDriverWait.until(ExpectedConditions.urlContains(pathOfURL));
