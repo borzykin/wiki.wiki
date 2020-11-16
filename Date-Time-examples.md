@@ -1,4 +1,4 @@
-Simple **timestamp **code:
+Simple **timestamp** code:
 ```java
     protected String timestamp() {
         return ZonedDateTime.now(ZoneId.of("Africa/Tunis"))
