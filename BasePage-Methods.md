@@ -1,4 +1,4 @@
-Base Page Methods:
+BasePage Methods:
 
 ```java
     protected void waitForElementToBeClicable(By locator) {
