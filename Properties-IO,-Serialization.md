@@ -39,7 +39,12 @@
         User user2 = (User) ois.readObject();
         ois.close();
 ```
-
-final InputStream fileInput = Files.newInputStream(Paths.get("src/application.properties"));
-
+Прочее IO:
+```java
+Read files:  
+InputStream fileInput = Files.newInputStream(Paths.get("src/application.properties"));
+or
+URL imageUrl = this.getClass().getClassLoader().getResource("image.jpg");
+File image = new File(imageUrl.getPath());
+```
 https://howtodoinjava.com/gson/gson-parse-json-array/
