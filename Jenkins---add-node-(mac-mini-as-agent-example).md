@@ -9,5 +9,12 @@ _Node machine has all required tools for project (java, maven, appium etc)_
 5) Save  
 6) Go back to nodes list and click on this node name  
 7) Click the `agent.jar` hyperlink to download agent jar, copy suggested bash connection command   
-8) Copy `agent.jar` to the node machine. Open terminal from location with .jar and execute command from preious step  
-Bingo
+8) Copy `agent.jar` to the node machine. Open terminal from location with .jar and execute command from previous step  
+  
+
+Remarks:  
+Might be required to configure node tools locations, like for allure:  
+```
+Name: allure
+Home: /usr/local/Cellar/allure/2.13.6
+```
