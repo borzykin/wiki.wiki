@@ -58,7 +58,7 @@ https://howtodoinjava.com/gson/gson-parse-json-array/
                 lastBuildPrimary = prop.getProperty("Application.version.primary");
                 lastBuildSecondary = prop.getProperty("Application.version.secondary");
             } catch (IOException e) {
-                log.warn(String.format("Error during saving invoice user to properties file: %s", e.getMessage()));
+                log.warn(String.format("Error %s", e.getMessage()));
             }
         }
 ```
