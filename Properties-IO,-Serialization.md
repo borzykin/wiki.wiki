@@ -48,3 +48,17 @@ URL imageUrl = this.getClass().getClassLoader().getResource("image.jpg");
 File image = new File(imageUrl.getPath());
 ```
 https://howtodoinjava.com/gson/gson-parse-json-array/
+
+```java
+        final String filePath = String.format("%s/target/environment.properties", System.getProperty("user.dir"));
+        if (new File(filePath).exists()) {
+            try (InputStream input = new FileInputStream(filePath)) {
+                final Properties prop = new Properties();
+                prop.load(input);
+                lastBuildPrimary = prop.getProperty("Application.version.primary");
+                lastBuildSecondary = prop.getProperty("Application.version.secondary");
+            } catch (IOException e) {
+                log.warn(String.format("Error during saving invoice user to properties file: %s", e.getMessage()));
+            }
+        }
+```
