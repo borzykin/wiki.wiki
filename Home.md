@@ -15,6 +15,8 @@
 [Docker compose file example](https://github.com/borzykin/wiki/wiki/Docker-compose-file-example)  
 **E**  
 [Enum examples](https://github.com/borzykin/wiki/wiki/Enum-examples)  
+**F**  
+[Find text with regexp](https://github.com/borzykin/wiki/wiki/Find-substring-with-regexp)  
 **G**  
 [Gradle](https://github.com/borzykin/wiki/wiki/Gradle)  
 [Grid on Windows](https://github.com/borzykin/wiki/wiki/Grid-on-Windows)  
