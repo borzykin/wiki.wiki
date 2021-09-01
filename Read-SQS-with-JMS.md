@@ -94,6 +94,9 @@ WITH AWS LIB:
 
         for (Message message : messages) {
             System.out.println(message.getBody());
+            sqs.deleteMessage(new DeleteMessageRequest()
+                    .withQueueUrl(SQS_URL)
+                    .withReceiptHandle(message.getReceiptHandle()));
         }
     }
 ```
