@@ -7,7 +7,7 @@ add dependency:
             <type>jar</type>
         </dependency>
 ```
-Java code:
+WITH JMS:
 ```
     public static void main(String[] args) throws JMSException {
         // Used for authenticating to AWS
@@ -54,6 +54,46 @@ Java code:
             if (message != null) {
                 System.out.println("Received: " + ((TextMessage) message).getText());
             }
+        }
+    }
+```
+WITH AWS LIB:
+```
+    public static void main(String[] args) {
+        String SQS_URL = "<SQS URL>";
+
+        AWSCredentials credentials = new BasicAWSCredentials(
+                "<API>",
+                "<KEY>"
+        );
+
+        //Create SQS Client
+        AmazonSQS sqs = AmazonSQSClientBuilder.standard()
+                .withCredentials(new AWSStaticCredentialsProvider(credentials))
+                .withRegion(Regions.EU_CENTRAL_1)
+                .build();
+
+        ReceiveMessageRequest receive_request = new ReceiveMessageRequest()
+                .withQueueUrl(SQS_URL)
+                .withWaitTimeSeconds(1);
+
+        GetQueueAttributesRequest getQueueAttributesRequest
+                = new GetQueueAttributesRequest(SQS_URL)
+                .withAttributeNames("All");
+        GetQueueAttributesResult getQueueAttributesResult
+                = sqs.getQueueAttributes(getQueueAttributesRequest);
+        System.out.println(String.format("The number of messages on the queue: %s",
+                getQueueAttributesResult.getAttributes()
+                        .get("ApproximateNumberOfMessages")));
+        System.out.println(String.format("The number of messages in flight: %s",
+                getQueueAttributesResult.getAttributes()
+                        .get("ApproximateNumberOfMessagesNotVisible")));
+
+        // Read from queue
+        List<Message> messages = sqs.receiveMessage(receive_request).getMessages();
+
+        for (Message message : messages) {
+            System.out.println(message.getBody());
         }
     }
 ```
