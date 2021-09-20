@@ -100,3 +100,26 @@ WITH AWS LIB:
         }
     }
 ```
+Get messages until 0
+```
+        GetQueueAttributesRequest getQueueAttributesRequest = new GetQueueAttributesRequest(SQS_URL).withAttributeNames("All");
+        GetQueueAttributesResult getQueueAttributesResult = sqs.getQueueAttributes(getQueueAttributesRequest);
+        System.out.printf("The number of messages on the queue: %s%n", getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessages"));
+        System.out.printf("The number of messages in flight: %s%n", getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessagesNotVisible"));
+
+        int messagesInQueue = Integer.parseInt(getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessages"));
+
+        while (messagesInQueue > 0) {
+            // Read from queue
+            List<Message> messages = sqs.receiveMessage(messageRequest).getMessages();
+
+            for (Message message : messages) {
+                System.out.println(message.getBody());
+                sqs.deleteMessage(new DeleteMessageRequest()
+                        .withQueueUrl(SQS_URL)
+                        .withReceiptHandle(message.getReceiptHandle()));
+            }
+
+            messagesInQueue = Integer.parseInt(sqs.getQueueAttributes(getQueueAttributesRequest).getAttributes().get("ApproximateNumberOfMessages"));
+        }
+```
