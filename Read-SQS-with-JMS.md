@@ -2,124 +2,88 @@ add dependency:
 ```
         <dependency>
             <groupId>com.amazonaws</groupId>
-            <artifactId>amazon-sqs-java-messaging-lib</artifactId>
-            <version>1.0.8</version>
-            <type>jar</type>
+            <artifactId>aws-java-sdk</artifactId>
+            <version>1.12.68</version>
         </dependency>
 ```
-WITH JMS:
+Credentials can be set via CODE or picked by env/Java params/.credentials file  
+More info: https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials.html  
+First, there is a need to init SQS and SNS clients:
 ```
-    public static void main(String[] args) throws JMSException {
-        // Used for authenticating to AWS
-        AWSCredentials credentials = new BasicAWSCredentials(
-                "<API>",
-                "<KEY>"
-        );
-        
-
-        // Create a new connection factory with all defaults (credentials and region) set automatically
-        SQSConnectionFactory connectionFactory = new SQSConnectionFactory(
-                new ProviderConfiguration(),
-                AmazonSQSClientBuilder.standard()
-                        .withCredentials(new AWSStaticCredentialsProvider(credentials))
-                        .withRegion(Regions.EU_CENTRAL_1)
-                        .build()
-        );
-
-        // Create the connection.
-        SQSConnection connection = connectionFactory.createConnection();
-
-        // Create the nontransacted session with AUTO_ACKNOWLEDGE mode
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-
-        // Create a queue identity and specify the queue name to the session. Create a consumer for the 'elo-add-game'
-        MessageConsumer consumer = session.createConsumer(session.createQueue("elo-add-game"));
-
-        // Start receiving incoming messages
-        connection.start();
-
-        List<Message> messages = new ArrayList<>();
-
-        try {
-            // Receive a message from 'MyQueue' and wait up to 1 second
-            for (int i = 0; i < 5; i++) {
-                messages.add(consumer.receive(1000));
-            }
-        } finally {
-            connection.close();
-        }
-
-        // Cast the received message as TextMessage and display the text
-        for (Message message : messages) {
-            if (message != null) {
-                System.out.println("Received: " + ((TextMessage) message).getText());
-            }
-        }
+    public final AmazonSQS SQS = AmazonSQSClientBuilder
+            .standard()
+            .withRegion(Regions.US_WEST_1)
+            .build();
+    public final AmazonSNS SNS = AmazonSNSClientBuilder
+            .standard()
+            .withRegion(Regions.US_WEST_1)
+            .build();
+```
+Then call the SQS client to create a new queue (polling interval time as param example)
+```
+    public String createQueue(String queueName) {
+        return SQS.createQueue(new CreateQueueRequest()
+                .withQueueName(queueName)
+                .addAttributesEntry("ReceiveMessageWaitTimeSeconds", "1")).getQueueUrl();
     }
 ```
-WITH AWS LIB:
+Subscribe new SQS to existing SNS Topic (additionally example sets raw message delivery subscription attribute)
 ```
-    public static void main(String[] args) {
-        String SQS_URL = "<SQS URL>";
+    public static String subscribeQueueToTopic(final String queueUrl, final String topicArn) {
+        final String subArn = Topics.subscribeQueue(SNS, SQS, topicArn, queueUrl);
+        SNS.setSubscriptionAttributes(new SetSubscriptionAttributesRequest()
+                .withSubscriptionArn(subArn)
+                .withAttributeName("RawMessageDelivery")
+                .withAttributeValue("true"));
+        return subArn;
+    }
+```
+Clean up by removing queue and unsubscribing from the topic
+```
+    public void unsubscribeQueueFromTopic(String subscriptionUrl) {
+        SNS.unsubscribe(subscriptionUrl);
+    }
 
-        AWSCredentials credentials = new BasicAWSCredentials(
-                "<API>",
-                "<KEY>"
-        );
+    public void deleteQueue(String queueUrl) {
+        SQS.deleteQueue(new DeleteQueueRequest(queueUrl));
+    }
+```
+To send messages directly to SQS
+```
+    public void sendMessageToSqs(String queueUrl, String message) {
+        SQS.sendMessage(new SendMessageRequest()
+                .withQueueUrl(queueUrl)
+                .withMessageBody(message));
+    }
+```
+To collect messages from SQS use receiveRequest
+```
+    public String listen(String queueUrl, int timeout) {
+        final Set<String> messages = new HashSet<>();
+        final ReceiveMessageRequest receiveRequest = new ReceiveMessageRequest()
+                .withQueueUrl(queueUrl)
+                .withWaitTimeSeconds(1)
+                .withMaxNumberOfMessages(10);
 
-        //Create SQS Client
-        AmazonSQS sqs = AmazonSQSClientBuilder.standard()
-                .withCredentials(new AWSStaticCredentialsProvider(credentials))
-                .withRegion(Regions.EU_CENTRAL_1)
-                .build();
+        for (int i = 0; i < timeout; i++) {
+            SQS.receiveMessage(receiveRequest).getMessages().forEach(x -> {
+                messages.add(x.getBody());
+                deleteMessageFromSQS(queueUrl, x);
+            });
+            if (getMessagesInQueueAmount(queueUrl) == 0 && messages.size() > 0) break;
+        }
+        return messages.toString();
+    }
 
-        ReceiveMessageRequest receive_request = new ReceiveMessageRequest()
-                .withQueueUrl(SQS_URL)
-                .withWaitTimeSeconds(1);
-
-        GetQueueAttributesRequest getQueueAttributesRequest
-                = new GetQueueAttributesRequest(SQS_URL)
+    private int getMessagesInQueueAmount(String queueUrl) {
+        GetQueueAttributesRequest attributesRequest = new GetQueueAttributesRequest(queueUrl)
                 .withAttributeNames("All");
-        GetQueueAttributesResult getQueueAttributesResult
-                = sqs.getQueueAttributes(getQueueAttributesRequest);
-        System.out.println(String.format("The number of messages on the queue: %s",
-                getQueueAttributesResult.getAttributes()
-                        .get("ApproximateNumberOfMessages")));
-        System.out.println(String.format("The number of messages in flight: %s",
-                getQueueAttributesResult.getAttributes()
-                        .get("ApproximateNumberOfMessagesNotVisible")));
-
-        // Read from queue
-        List<Message> messages = sqs.receiveMessage(receive_request).getMessages();
-
-        for (Message message : messages) {
-            System.out.println(message.getBody());
-            sqs.deleteMessage(new DeleteMessageRequest()
-                    .withQueueUrl(SQS_URL)
-                    .withReceiptHandle(message.getReceiptHandle()));
-        }
+        return Integer.parseInt(SQS.getQueueAttributes(attributesRequest).getAttributes().get("ApproximateNumberOfMessages"));
     }
-```
-Get messages until 0
-```
-        GetQueueAttributesRequest getQueueAttributesRequest = new GetQueueAttributesRequest(SQS_URL).withAttributeNames("All");
-        GetQueueAttributesResult getQueueAttributesResult = sqs.getQueueAttributes(getQueueAttributesRequest);
-        System.out.printf("The number of messages on the queue: %s%n", getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessages"));
-        System.out.printf("The number of messages in flight: %s%n", getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessagesNotVisible"));
 
-        int messagesInQueue = Integer.parseInt(getQueueAttributesResult.getAttributes().get("ApproximateNumberOfMessages"));
-
-        while (messagesInQueue > 0) {
-            // Read from queue
-            List<Message> messages = sqs.receiveMessage(messageRequest).getMessages();
-
-            for (Message message : messages) {
-                System.out.println(message.getBody());
-                sqs.deleteMessage(new DeleteMessageRequest()
-                        .withQueueUrl(SQS_URL)
-                        .withReceiptHandle(message.getReceiptHandle()));
-            }
-
-            messagesInQueue = Integer.parseInt(sqs.getQueueAttributes(getQueueAttributesRequest).getAttributes().get("ApproximateNumberOfMessages"));
-        }
+    private void deleteMessageFromSQS(String queueUrl, Message message) {
+        SQS.deleteMessage(new DeleteMessageRequest()
+                .withQueueUrl(queueUrl)
+                .withReceiptHandle(message.getReceiptHandle()));
+    }
 ```
