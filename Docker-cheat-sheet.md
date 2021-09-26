@@ -33,8 +33,8 @@ Get container logs:
 `docker logs blissull_hopper`    
 ***
 <a name="mapping"></a>
-Port mapping -> host's 80 port to 5000 of container:  
-`docker run -p 80:5000 mywebapp/container`  
+Port mapping -> host's 80 port to 5000 of container and (host 443 to 5001 container):  
+`docker run -p 80:5000 -p 443:5001 mywebapp/container`  
 Volume mapping (map dir on docker host to dir inside container):    
 `docker run -v /opt/data:/var/lib/mysql mysql`  
 ***
