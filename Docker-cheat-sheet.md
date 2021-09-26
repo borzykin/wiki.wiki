@@ -5,7 +5,8 @@
 * [Getting container info](#infos)
 
 ***
-<a name="pushpull"></a>Pull container  
+<a name="pushpull"></a>
+Pull container  
 `docker pull nginx`  
 Run container (-d) in detached mode (will pull if not downloaded yet).  
 `docker run -d nginx`  
