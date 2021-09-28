@@ -31,6 +31,8 @@ Info about container:
 `docker inspect blissull_hopper`  
 Get container logs:  
 `docker logs blissull_hopper`    
+Get image base OS infO:  
+`docker run python:3.6 cat /etc/*release* `
 ***
 <a name="mapping"></a>
 Port mapping -> host's 80 port to 5000 of container and (host 443 to 5001 container):  
