@@ -3,6 +3,7 @@
 * [Stopping/Removing container (and images)](#stoprm)
 * [Mapping ports and volumes](#mapping)
 * [Getting container info](#infos)
+* [Dockerfile](#dfile)
 
 ***
 <a name="pushpull"></a>
@@ -40,3 +41,23 @@ Port mapping -> host's 80 port to 5000 of container and (host 443 to 5001 contai
 Volume mapping (map dir on docker host to dir inside container):    
 `docker run -v /opt/data:/var/lib/mysql mysql`  
 ***
+<a name="dfile"></a>
+Dockerfile example ([docs](https://docs.docker.com/engine/reference/builder/)):  
+```
+FROM ubuntu
+
+RUN apt update
+COPY user-microservice-0.2.1.jar /opt/user-microservice-0.2.1.jar
+EXPOSE 8080/tcp
+ENV MY_NAME="John Doe"
+
+ENTRYPOINT java -jar /opt/user-microservice-0.2.1.jar
+```
+Build and publish container  
+```
+docker build .
+docker tag <local-image-id> ob/eloapp:latest
+docker push ob/eloapp:latest
+OR
+docker build -t foo . && docker run -it foo
+```
