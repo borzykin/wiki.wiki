@@ -4,6 +4,7 @@
 * [Mapping ports and volumes](#mapping)
 * [Getting container info](#infos)
 * [Dockerfile](#dfile)
+* [Environment variables](#env)
 
 ***
 <a name="pushpull"></a>
@@ -60,4 +61,9 @@ docker tag <local-image-id> ob/eloapp:latest
 docker push ob/eloapp:latest
 OR
 docker build -t foo . && docker run -it foo
+```
+<a name="env"></a>
+Env variables  
+```
+docker run -e APP_PORT=443 ob/eloapp:latest
 ```
