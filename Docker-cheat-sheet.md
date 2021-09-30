@@ -63,7 +63,12 @@ OR
 docker build -t foo . && docker run -it foo
 ```
 <a name="env"></a>
-Env variables  
+Env variables. Set during run:  
 ```
 docker run -e APP_PORT=443 ob/eloapp:latest
+```
+Find env variable for already running container:  
+```
+docker inspect blissull_hopper
+>>> Config section
 ```
