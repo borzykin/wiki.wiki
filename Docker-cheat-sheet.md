@@ -62,6 +62,7 @@ docker push ob/eloapp:latest
 OR
 docker build -t foo . && docker run -it foo
 ```
+***
 <a name="env"></a>
 Env variables. Set during run:  
 ```
