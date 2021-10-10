@@ -87,3 +87,14 @@ To collect messages from SQS use receiveRequest
                 .withReceiptHandle(message.getReceiptHandle()));
     }
 ```
+Clean up SQS msg:  
+```
+    public static String cleanJson(final String input) {
+        return input
+                .replaceAll("\\[\"", "[")
+                .replaceAll("\\\"]", "]")
+                .replaceAll("}\",", "},")
+                .replaceAll(",\"\\{", ",{")
+                .replaceAll("\\\\\"", "\"");
+    }
+```
