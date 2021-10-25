@@ -10,8 +10,8 @@
 <a name="pushpull"></a>
 Pull container  
 `docker pull nginx`  
-Run container (-d) in detached mode (will pull if not downloaded yet).  
-`docker run -d nginx`  
+Run container (-d) in detached mode (will pull if not downloaded yet) with name=nginx (used for networking stuff).  
+`docker run --name nginx -d nginx`  
 Run container in interactive mode (e.g ubuntu's bash console)  
 `docker run -it ubuntu bin/bash`  
 Pull all versions of image  
