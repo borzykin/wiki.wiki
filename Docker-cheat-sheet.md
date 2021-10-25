@@ -6,6 +6,7 @@
 * [Dockerfile](#dfile)
 * [Environment variables](#env)
 * [Networking](#netw)
+* [Docker-compose example](#compose)
 
 ***
 <a name="pushpull"></a>
@@ -79,4 +80,17 @@ docker inspect blissull_hopper
 Networking. Link containers  
 ```
 docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/click-counter
+```
+***
+<a name="compose"></a>
+Docker-compose.yml example:  
+```
+version: "3.9"
+services:
+  clickcounter:
+    image: "kodekloud/click-counter"
+    ports:
+      - "8085:5000"
+  redis:
+    image: "redis:alpine"
 ```
