@@ -84,6 +84,7 @@ docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/clic
 ***
 <a name="compose"></a>
 Docker-compose.yml example:  
+[DOCS](https://docs.docker.com/compose/gettingstarted/)  
 ```
 version: "3.9"
 services:
