@@ -82,6 +82,7 @@ Networking. Link containers
 ```
 docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/click-counter
 ```
+The usual container IP is 172.17.0.X  
 ***
 <a name="compose"></a>
 Docker-compose.yml example:  
