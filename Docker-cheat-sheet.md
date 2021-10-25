@@ -42,7 +42,8 @@ Get image base OS infO:
 Port mapping -> host's 80 port to 5000 of container and (host 443 to 5001 container):  
 `docker run -p 80:5000 -p 443:5001 mywebapp/container`  
 Volume mapping (map dir on docker host to dir inside container):    
-`docker run -v /opt/data:/var/lib/mysql mysql`  
+`docker run -v /opt/data:/var/lib/mysql mysql`   
+Stuff is stored in var/lib/docker  
 ***
 <a name="dfile"></a>
 Dockerfile example ([docs](https://docs.docker.com/engine/reference/builder/)):  
