@@ -5,6 +5,7 @@
 * [Getting container info](#infos)
 * [Dockerfile](#dfile)
 * [Environment variables](#env)
+* [Networking](#netw)
 
 ***
 <a name="pushpull"></a>
@@ -72,4 +73,10 @@ Find env variable for already running container:
 ```
 docker inspect blissull_hopper
 >>> Config section
+```
+***
+<a name="netw"></a>
+Networking. Link containers  
+```
+docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/click-counter
 ```
