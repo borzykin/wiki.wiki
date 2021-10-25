@@ -83,6 +83,7 @@ Networking. Link containers
 docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/click-counter
 ```
 The usual container IP is 172.17.0.X  
+The usual docker DNS IP is 127.0.0.11  
 `--network=host` will not require any mapping  
 `docker network ls` show all networks  
 ***
