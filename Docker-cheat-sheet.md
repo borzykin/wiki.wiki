@@ -84,6 +84,7 @@ docker run -d --name=clickcounter --link redis:redis -p 8085:5000 kodekloud/clic
 ```
 The usual container IP is 172.17.0.X  
 `--network=host` will not require any mapping  
+`docker network ls` show all networks  
 ***
 <a name="compose"></a>
 Docker-compose.yml example:  
