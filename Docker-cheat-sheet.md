@@ -90,7 +90,7 @@ The usual docker DNS IP is 127.0.0.11
 <a name="compose"></a>
 Docker-compose.yml example:  
 [DOCS](https://docs.docker.com/compose/gettingstarted/)  
-```
+```yml
 version: "3.9"
 services:
   clickcounter:
