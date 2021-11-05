@@ -1,7 +1,8 @@
-Get nodes info  
+Nodes  
 `kubectl get nodes` - basic  
 `kubectl get nodes -o wide` - detailed  
-Deploy pod  
+---
+Pods  
 `kubectl run nginx --image=nginx` - deploy pod named nginx with image of nginx  
 `kubectl get pods` - basic info about pods  
 `kubectl get pods -o wide` - more info about pods  
