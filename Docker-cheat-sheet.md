@@ -93,12 +93,16 @@ Docker-compose.yml example:
 ```yml
 version: "3.9"
 services:
-  clickcounter:
-    image: "kodekloud/click-counter"
+  gamev1:
+    image: "oborzykin/eloapp:gamev1"
+    container_name: game
     ports:
-      - "8085:5000"
-  redis:
-    image: "redis:alpine"
+      - "8080:8080"
+  userv1:
+    image: "oborzykin/eloapp:userv1"
+    container_name: user
+    ports:
+      - "8090:8090"
 ```
 From espocrm docs
 ```yml
