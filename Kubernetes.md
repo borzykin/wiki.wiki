@@ -50,3 +50,31 @@ spec:
 ```
 `kubectl create -f rs-definition.yaml` - to create  
 `kubectl get replicaset` - get existing replicas  
+Deployment
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eloapp-replicaset
+  labels:
+    env: dev
+spec:
+  template:
+    metadata:
+      name: eloapp
+      labels:
+        env: dev
+    spec:
+      containers:
+        - name: user
+          image: oborzykin/eloapp:userv1
+        - name: game
+          image: oborzykin/eloapp:gamev1
+  replicas: 2
+  selector:
+    matchLabels:
+      env: dev
+```
+`kubectl create -f deployemnt-definition.yaml` - to create  
+`kubectl get deployments` - get existing deployments  
+`kubectl get all` - get all  
