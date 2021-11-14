@@ -23,3 +23,25 @@ spec:
       image: oborzykin/eloapp:gamev1
 ```
 `kubectl apply -f eloapp.yaml` to create pod using yml  
+ReplicaSet  
+```
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: eloapp-replicaset
+  labels:
+    env: dev
+spec:
+  template:
+    metadata:
+      name: eloapp
+      labels:
+        env: dev
+    spec:
+      containers:
+        - name: user
+          image: oborzykin/eloapp:userv1
+        - name: game
+          image: oborzykin/eloapp:gamev1
+  replicas: 2
+```
