@@ -6,6 +6,7 @@ Pods
 `kubectl get pods` - basic info about pods  
 `kubectl get pods -o wide` - more info about pods  
 `kubectl describe pod nginx` - get even more info about pod  
+`kubectl delete pod nginx` - remove pod  
 Yaml (Pod)
 ```
 apiVersion: v1
