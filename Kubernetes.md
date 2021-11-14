@@ -48,4 +48,5 @@ spec:
     matchLabels:
       env: dev
 ```
-`kubectl create -f rs-definition.yaml`
+`kubectl create -f rs-definition.yaml` - to create  
+`kubectl get replicaset` - get existing replicas  
