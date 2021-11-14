@@ -6,7 +6,7 @@ Pods
 `kubectl get pods` - basic info about pods  
 `kubectl get pods -o wide` - more info about pods  
 `kubectl describe pod nginx` - get even more info about pod  
-Yaml
+Yaml (Pod)
 ```
 apiVersion: v1
 kind: Pod
@@ -21,3 +21,4 @@ spec:
     - name: game
       image: oborzykin/eloapp:gamev1
 ```
+`kubectl apply -f eloapp.yaml` to create pod using yml  
