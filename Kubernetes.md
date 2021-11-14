@@ -44,4 +44,7 @@ spec:
         - name: game
           image: oborzykin/eloapp:gamev1
   replicas: 2
+  selector:
+    matchLabels:
+      env: dev
 ```
