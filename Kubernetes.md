@@ -48,3 +48,4 @@ spec:
     matchLabels:
       env: dev
 ```
+`kubectl create -f rs-definition.yaml`
