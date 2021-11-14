@@ -6,3 +6,18 @@ Pods
 `kubectl get pods` - basic info about pods  
 `kubectl get pods -o wide` - more info about pods  
 `kubectl describe pod nginx` - get even more info about pod  
+Yaml
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: eloapp
+  labels:
+    env: dev
+spec:
+  containers:
+    - name: user
+      image: oborzykin/eloapp:userv1
+    - name: game
+      image: oborzykin/eloapp:gamev1
+```
