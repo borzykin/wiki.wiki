@@ -77,4 +77,4 @@ spec:
 ```
 `kubectl create -f deployemnt-definition.yaml` - to create  
 `kubectl get deployments` - get existing deployments  
-`kubectl get all` - get all  
+`kubectl get all` - get info all running stuff  
