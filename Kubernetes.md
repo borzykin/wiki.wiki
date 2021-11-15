@@ -58,25 +58,44 @@ Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: eloapp-replicaset
+  name: eloapp-deployment
   labels:
-    env: dev
+    app: eloapp
 spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eloapp
   template:
     metadata:
-      name: eloapp
       labels:
-        env: dev
+        app: eloapp
     spec:
       containers:
         - name: user
           image: oborzykin/eloapp:userv1
+          ports:
+            - containerPort: 8090
         - name: game
           image: oborzykin/eloapp:gamev1
-  replicas: 2
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eloapp
+spec:
+  type: NodePort
   selector:
-    matchLabels:
-      env: dev
+    app: eloapp
+  ports:
+    - name: game
+      port: 8080
+      targetPort: 8080
+    - name: user
+      port: 8090
+      targetPort: 8090
 ```
 `kubectl create -f deployemnt-definition.yaml` - to create  
 `kubectl get deployments` - get existing deployments  
