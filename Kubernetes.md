@@ -1,6 +1,6 @@
-[kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)
+[kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)  
 [minikube](https://minikube.sigs.k8s.io/docs/start/)
-
+  
 Nodes  
 `kubectl get nodes` - basic  
 `kubectl get nodes -o wide` - detailed  
