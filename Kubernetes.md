@@ -77,7 +77,7 @@ spec:
           ports:
             - containerPort: 8090
         - name: game
-          image: oborzykin/eloapp:gamev1
+          image: oborzykin/eloapp:gamev2
           ports:
             - containerPort: 8080
 ---
@@ -96,6 +96,7 @@ spec:
     - name: user
       port: 8090
       targetPort: 8090
+
 ```
 `kubectl create -f deployemnt-definition.yaml` - to create  
 `kubectl get deployments` - get existing deployments  
