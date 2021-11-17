@@ -8,7 +8,7 @@ POST /api​/v1​/games​/add  - To add game, service requires user score whic
 GET ​/api​/v1​/games  
 GET ​/api​/v1​/games​/{id}  
 Game microservice is configured to lookup for User microservice API on `http://user:8090/` host  
-#### Given both services are conteinerized in docker and stored in `oborzykin/eloapp:gamev1` repository  
+#### Given both services are conteinerized in docker and stored in `oborzykin/eloapp` repository  
   
 Create pod definition .yml files for both services:  
 User:  
