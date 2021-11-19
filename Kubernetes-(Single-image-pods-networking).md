@@ -3,7 +3,7 @@
 POST ​/api​/v1​/users​/add  
 GET ​/api​/v1​/users  
 GET ​/api​/v1​/users​/{id}  
-2. **Game microservice**. Created matches between users and store results. Has API on port 8090:  
+2. **Game microservice**. Creates matches between users and store results. Has API on port 8090:  
 POST /api​/v1​/games​/add  - To add game, service requires user score which are obtained from user service via GET ​/api​/v1​/users​/{id}
 GET ​/api​/v1​/games  
 GET ​/api​/v1​/games​/{id}  
