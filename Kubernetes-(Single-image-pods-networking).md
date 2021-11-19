@@ -34,7 +34,7 @@ metadata:
     app: game
 spec:
   containers:
-    - name: user
+    - name: game
       image: oborzykin/eloapp:gamev1
 ```
 Notice that pods should have `labels` for networking and load balancing stuff e.g `app: user` / `app: game`  
