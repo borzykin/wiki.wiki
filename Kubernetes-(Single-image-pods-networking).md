@@ -40,7 +40,7 @@ spec:
 Notice that pods should have `labels` for networking and load balancing stuff e.g `app: user` / `app: game`  
   
 Create service definition .yml files    
-**User service** (NodePort) definition purpose to expose 8090 port with `user` hostname (defined in metadata) to make it accessible by Game service
+**User service** (NodePort) definition purpose to expose 8090 port with `user` hostname (defined in metadata) to make it accessible to us and Game service (user ClusterIP if no need external access, only between services)  
 ```
 apiVersion: v1
 kind: Service
