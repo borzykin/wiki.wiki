@@ -102,29 +102,3 @@ spec:
 `kubectl create -f deployemnt-definition.yaml` - to create  
 `kubectl get deployments` - get existing deployments  
 `kubectl get all` - get info all running stuff  
-  
-Same stuff can be done as deployment which will enabled rolling updates/rollbacks:  
-```
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: eloapp-game-deploy
-  labels:
-    name: game-deploy
-spec:
-  replicas: 2
-  selector:
-    matchLabels: 
-      app: game
-  template:
-    metadata:
-      name: eloapp-game
-      labels:
-        app: game
-    spec:
-      containers:
-        - name: game
-          image: oborzykin/eloapp:gamev1
-          ports:
-            - containerPort: 8080
-```
