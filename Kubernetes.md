@@ -1,5 +1,6 @@
 [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)  
 [minikube](https://minikube.sigs.k8s.io/docs/start/)
+[YAMLs practice](https://github.com/borzykin/wiki/wiki/Kubernetes-(Single-image-pods-networking))
   
 Nodes  
 `kubectl get nodes` - basic  
