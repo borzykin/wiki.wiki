@@ -77,4 +77,30 @@ Notice that selector targets specific tag that all game service pods should have
 `kubectl apply -f user-service-definition.yml`  
 `kubectl apply -f game-service-definition.yml`  
 `minikube service game`  
-Use swagger for testing
+Use swagger for testing  
+  
+Same stuff can be done as deployment which will enabled rolling updates/rollbacks:  
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eloapp-game-deploy
+  labels:
+    name: game-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels: 
+      app: game
+  template:
+    metadata:
+      name: eloapp-game
+      labels:
+        app: game
+    spec:
+      containers:
+        - name: game
+          image: oborzykin/eloapp:gamev1
+          ports:
+            - containerPort: 8080
+```
