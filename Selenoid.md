@@ -22,5 +22,10 @@ public class SelenoidDriverProvider implements WebDriverProvider {
     }
 }
 ```
+and configuration for driver factory:
+```
+Configuration.browser = SelenoidDriverProvider.class.getName();
+```
+
 4. Start tests with run params:  
 `mvn clean test -Dbrowser=selenoid -Denv=dev -Dremote=true`
