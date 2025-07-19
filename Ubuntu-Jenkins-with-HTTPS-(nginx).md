@@ -54,4 +54,8 @@ https://www.inmotionhosting.com/support/website/ssl/lets-encrypt-ssl-ubuntu-with
 `sudo certbot certonly --nginx`  
 `sudo certbot install --nginx`  
   
-e. Restart nginx and jenkins if needed. Allow 443 port from firewall, try to access via https://www.obdev.work/
+e. Restart nginx and jenkins if needed. Allow 443 port from firewall, try to access via https://www.obdev.work/  
+
+
+
+ALT: can use proxy manager: https://www.youtube.com/watch?v=qlcVx-k-02E
